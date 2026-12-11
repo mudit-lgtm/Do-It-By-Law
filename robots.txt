@@ -1,15 +1,4 @@
-# Do It By Law - Robots.txt
 User-agent: *
 Allow: /
 
-# Sitemap
 Sitemap: https://tattoo.doitbylaw.com/sitemap.xml
-
-# Crawl-delay
-Crawl-delay: 1
-
-# Disallow admin or temporary files
-Disallow: /admin/
-Disallow: /tmp/
-Disallow: /*.js$
-Disallow: /*.css$

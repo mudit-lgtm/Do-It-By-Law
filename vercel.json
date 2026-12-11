@@ -1,36 +1,166 @@
 {
-  "version": 2,
-  "name": "doitbylaw",
-  "builds": [
+  "cleanUrls": false,
+  "trailingSlash": false,
+  "redirects": [
     {
-      "src": "**/*.html",
-      "use": "@vercel/static"
+      "source": "/can-you-get-tattoo-at-15.html",
+      "destination": "/can-you-get-a-tattoo-under-18.html",
+      "permanent": true
     },
     {
-      "src": "css/**/*.css",
-      "use": "@vercel/static"
+      "source": "/can-you-get-tattoo-at-16.html",
+      "destination": "/can-you-get-a-tattoo-under-18.html",
+      "permanent": true
     },
     {
-      "src": "js/**/*.js",
-      "use": "@vercel/static"
+      "source": "/can-you-get-tattoo-at-17.html",
+      "destination": "/can-you-get-a-tattoo-under-18.html",
+      "permanent": true
     },
     {
-      "src": "images/**/*",
-      "use": "@vercel/static"
-    }
-  ],
-  "routes": [
-    {
-      "src": "/",
-      "dest": "/index.html"
+      "source": "/guides/getting-first-tattoo-underage.html",
+      "destination": "/can-you-get-a-tattoo-under-18.html",
+      "permanent": true
     },
     {
-      "src": "/(.*)\\.html",
-      "dest": "/$1.html"
+      "source": "/guides/fake-id-penalties.html",
+      "destination": "/can-you-get-a-tattoo-under-18.html",
+      "permanent": true
     },
     {
-      "src": "/(.*)",
-      "dest": "/$1"
+      "source": "/guides/tattoo-age-verification.html",
+      "destination": "/can-you-get-a-tattoo-under-18.html",
+      "permanent": true
+    },
+    {
+      "source": "/guides/minor-tattoo-laws-explained.html",
+      "destination": "/can-you-get-a-tattoo-under-18.html",
+      "permanent": true
+    },
+    {
+      "source": "/guides/parental-consent-requirements.html",
+      "destination": "/blog/parental-consent-guide.html",
+      "permanent": true
+    },
+    {
+      "source": "/strictest-tattoo-age-laws.html",
+      "destination": "/comparison.html#strictest",
+      "permanent": true
+    },
+    {
+      "source": "/most-lenient-tattoo-age-laws.html",
+      "destination": "/comparison.html#lenient",
+      "permanent": true
+    },
+    {
+      "source": "/states-allowing-16-year-olds.html",
+      "destination": "/comparison.html#age-16",
+      "permanent": true
+    },
+    {
+      "source": "/tools.html",
+      "destination": "/tool.html",
+      "permanent": true
+    },
+    {
+      "source": "/tool-enhancement.html",
+      "destination": "/tool.html",
+      "permanent": true
+    },
+    {
+      "source": "/search.html",
+      "destination": "/comparison.html",
+      "permanent": true
+    },
+    {
+      "source": "/tattoo-directory.html",
+      "destination": "/resources.html",
+      "permanent": true
+    },
+    {
+      "source": "/newsletter.html",
+      "destination": "/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/consent-form-generator.html",
+      "destination": "/consent-form.html",
+      "permanent": true
+    },
+    {
+      "source": "/about-page-enhancement.html",
+      "destination": "/about.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog/tattoo-age-requirements-complete-guide-2026.html",
+      "destination": "/comparison.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog/state-comparison-2025.html",
+      "destination": "/comparison.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog/parental-consent-tattoo-laws-explained.html",
+      "destination": "/blog/parental-consent-guide.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog/tattoo-removal-laws-for-minors.html",
+      "destination": "/blog/tattoo-removal-minors.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog/medical-tattoos-for-minors-what-parents-need-to-know.html",
+      "destination": "/blog/parental-consent-guide.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog/tattoo-artist-licensing-requirements-by-state.html",
+      "destination": "/blog/choosing-safe-parlor.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog/ear-piercing-age-laws.html",
+      "destination": "/blog/body-piercing-age-requirements.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog/body-modification-laws-guide.html",
+      "destination": "/body-modification.html",
+      "permanent": true
+    },
+    {
+      "source": "/piercing",
+      "destination": "/blog/body-piercing-age-requirements.html",
+      "permanent": true
+    },
+    {
+      "source": "/piercing/:path*",
+      "destination": "/blog/body-piercing-age-requirements.html",
+      "permanent": true
+    },
+    {
+      "source": "/states/:state.html",
+      "destination": "/:state.html",
+      "permanent": true
+    },
+    {
+      "source": "/states",
+      "destination": "/comparison.html",
+      "permanent": true
+    },
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/index.html",
+      "destination": "/blog/",
+      "permanent": true
     }
   ],
   "headers": [
@@ -43,11 +173,11 @@
         },
         {
           "key": "X-Frame-Options",
-          "value": "DENY"
+          "value": "SAMEORIGIN"
         },
         {
-          "key": "X-XSS-Protection",
-          "value": "1; mode=block"
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
         }
       ]
     },
@@ -56,44 +186,18 @@
       "headers": [
         {
           "key": "Cache-Control",
-          "value": "public, max-age=3600, s-maxage=86400"
+          "value": "public, max-age=0, must-revalidate"
         }
       ]
     },
     {
-      "source": "/css/(.*)",
+      "source": "/(css|js|images)/(.*)",
       "headers": [
         {
           "key": "Cache-Control",
-          "value": "public, max-age=31536000, immutable"
-        }
-      ]
-    },
-    {
-      "source": "/js/(.*)",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=31536000, immutable"
-        }
-      ]
-    },
-    {
-      "source": "/images/(.*)",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=31536000, immutable"
+          "value": "public, max-age=86400"
         }
       ]
     }
-  ],
-  "redirects": [
-    {
-      "source": "/index",
-      "destination": "/",
-      "permanent": true
-    }
-  ],
-  "trailingSlash": false
+  ]
 }

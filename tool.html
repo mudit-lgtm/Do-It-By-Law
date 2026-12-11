@@ -11,7 +11,7 @@
   <meta name="keywords" content="tattoo age checker, tattoo age calculator, legal age tattoo tool, can I get a tattoo at my age, tattoo eligibility checker, tattoo age verification">
   
   <!-- Canonical URL -->
-  <link rel="canonical" href="https://doitbylaw.com/tool.html">
+  <link rel="canonical" href="https://tattoo.doitbylaw.com/tool.html">
   
   <!-- Structured Data -->
   
@@ -19,59 +19,11 @@
   <!-- FAQ Schema -->
   
   
-  <link rel="stylesheet" href="css/main.css">
-  <link rel="stylesheet" href="css/tool.css">
-  <link rel="stylesheet" href="css/responsive.css">
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  "@id": "https://tattoo.doitbylaw.com/#organization",
-  "name": "Do It By Law",
-  "legalName": "Do It By Law - Legal Age Authority",
-  "url": "https://tattoo.doitbylaw.com",
-  "logo": {
-    "@type": "ImageObject",
-    "url": "https://tattoo.doitbylaw.com/images/logo.png",
-    "width": 250,
-    "height": 60
-  },
-  "description": "Comprehensive legal age requirement information for tattoos, piercings, and body modifications across all 50 US states.",
-  "foundingDate": "2024",
-  "contactPoint": {
-    "@type": "ContactPoint",
-    "contactType": "Customer Support",
-    "email": "contact@doitbylaw.com",
-    "availableLanguage": "English"
-  },
-  "sameAs": [
-    "https://tattoo.doitbylaw.com",
-    "https://tattoo.doitbylaw.com/about.html"
-  ]
-}
-</script>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebSite",
-  "@id": "https://tattoo.doitbylaw.com/#website",
-  "url": "https://tattoo.doitbylaw.com",
-  "name": "Tattoo Laws & Legal Tools – DoItByLaw",
-  "description": "Official legal age checker for tattoos, piercings, and body modifications. State-by-state requirements, parental consent forms, and legal resources.",
-  "publisher": {
-    "@id": "https://tattoo.doitbylaw.com/#organization"
-  },
-  "potentialAction": {
-    "@type": "SearchAction",
-    "target": {
-      "@type": "EntryPoint",
-      "urlTemplate": "https://tattoo.doitbylaw.com/?s={search_term_string}"
-    },
-    "query-input": "required name=search_term_string"
-  },
-  "inLanguage": "en-US"
-}
-</script>
+  <link rel="stylesheet" href="/css/main.css">
+  <link rel="stylesheet" href="/css/tool.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+
+
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -128,42 +80,28 @@
   "author": {
     "@id": "https://tattoo.doitbylaw.com/#organization"
   },
-"publisher": {
+  "publisher": {
     "@id": "https://tattoo.doitbylaw.com/#organization"
   }
 }
 </script>
+
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "HowTo",
-  "name": "How to Check Tattoo Age Requirements by State",
-  "description": "Step-by-step guide to verify legal age requirements for tattoos in your state",
-  "totalTime": "PT2M",
-  "step": [
+  "@type": "BreadcrumbList",
+  "itemListElement": [
     {
-      "@type": "HowToStep",
+      "@type": "ListItem",
       "position": 1,
-      "name": "Select Your State",
-      "text": "Choose your state from the dropdown list of all 50 US states."
+      "name": "Home",
+      "item": "https://tattoo.doitbylaw.com/"
     },
     {
-      "@type": "HowToStep",
+      "@type": "ListItem",
       "position": 2,
-      "name": "Enter Your Age",
-      "text": "Input your current age (must be between 10-100 years old)."
-    },
-    {
-      "@type": "HowToStep",
-      "position": 3,
-      "name": "Choose Activity Type",
-      "text": "Select the type of body modification: Tattoo, Ear Piercing, Body Piercing, or Body Modification."
-    },
-    {
-      "@type": "HowToStep",
-      "position": 4,
-      "name": "Check Eligibility",
-      "text": "Click 'Check Eligibility' to see if you meet the legal requirements, including parental consent needs."
+      "name": "Tattoo Age Checker Tool",
+      "item": "https://tattoo.doitbylaw.com/tool.html"
     }
   ]
 }
@@ -172,34 +110,44 @@
 <body class="tool-page">
   <!-- Navigation -->
             <!-- Navigation -->
-  <nav class="main-nav">
+  <a class="skip-link" href="#main">Skip to content</a>
+<nav class="main-nav" aria-label="Main">
     <div class="nav-container">
       <div class="nav-brand">
-        <a href="./index.html">
-          <img src="./images/logo.svg" alt="Do It By Law" class="nav-logo">
+        <a href="/">
+          <img src="/images/logo.svg" alt="" class="nav-logo" width="40" height="40">
           <span class="brand-text">Do It By Law</span>
         </a>
       </div>
-      <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle menu">
-        <span></span>
-        <span></span>
-        <span></span>
+      <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="navMenu">
+        <span></span><span></span><span></span>
       </button>
       <ul class="nav-menu" id="navMenu">
-        <li><a href="./index.html">Home</a></li>
-        <li><a href="./tool.html">Age Checker</a></li>
-        <li><a href="./consent-form.html">Consent Form</a></li>
-        <li><a href="./map.html">Map</a></li>
-        <li><a href="./comparison.html">Compare</a></li>
-        
-        <li><a href="./piercing/index.html">Piercing</a></li>
-        <li><a href="./tattoo-directory.html">Directory</a></li>
-        <li><a href="./blog/index.html">Blog</a></li>
+        <li><a href="/">Home</a></li>
+        <li><a href="/tool.html">Age Checker</a></li>
+        <li><a href="/comparison.html">Compare States</a></li>
+        <li><a href="/map.html">Map</a></li>
+        <li><a href="/consent-form.html">Consent Form</a></li>
+        <li class="nav-dropdown">
+          <a href="#" class="dropdown-toggle">Guides <span class="dropdown-arrow">▼</span></a>
+          <ul class="dropdown-menu">
+            <li><a href="/can-you-get-a-tattoo-under-18.html">Tattoo Under 18</a></li>
+            <li><a href="/blog/parental-consent-guide.html">Parental Consent</a></li>
+            <li><a href="/blog/tattoo-age-myths.html">Age Law Myths</a></li>
+            <li><a href="/blog/choosing-safe-parlor.html">Choosing a Safe Parlor</a></li>
+            <li><a href="/blog/tattoo-removal-minors.html">Tattoo Removal for Minors</a></li>
+            <li class="dropdown-divider"></li>
+            <li><a href="/blog/body-piercing-age-requirements.html">Piercing Age Rules</a></li>
+            <li><a href="/body-modification.html">Body Modification</a></li>
+          </ul>
+        </li>
+        <li><a href="/faq.html">FAQ</a></li>
+        <li><a href="/blog/">Blog</a></li>
       </ul>
     </div>
   </nav>
 
-  <!-- Tool Header -->
+  <span id="main"></span><!-- Tool Header -->
   <header class="tool-header">
     <div class="container">
       <h1>Tattoo Age Checker Tool</h1>
@@ -293,7 +241,7 @@
                   id="ageInput" 
                   name="age" 
                   placeholder="e.g., 17" 
-                  min="10" required
+                  min="1" max="120" required
                  autocomplete="off" inputmode="numeric">
                 <p class="field-help">Enter your current age</p>
               </div>
@@ -397,7 +345,7 @@
           <p style="margin-bottom: 1rem;">Our database is regularly updated to reflect changes in state legislation. We monitor all 50 state legislatures for amendments to tattoo age laws and update our tool accordingly, ensuring you always get current, accurate information.</p>
           
           <div style="text-align: center; margin-top: 2rem;">
-            <a href="comparison.html" style="display: inline-block; background: #2563eb; color: white; padding: 1rem 2rem; border-radius: 6px; font-weight: 600; text-decoration: none; transition: all 0.2s;">Compare All 50 States Side-by-Side →</a>
+            <a href="/comparison.html" style="display: inline-block; background: #2563eb; color: white; padding: 1rem 2rem; border-radius: 6px; font-weight: 600; text-decoration: none; transition: all 0.2s;">Compare All 50 States Side-by-Side →</a>
           </div>
         </div>
       </div>
@@ -420,7 +368,7 @@
           
           <div style="background: #f3e8ff; border-left: 4px solid #8b5cf6; padding: 1.5rem; margin: 1.5rem 0; border-radius: 4px;">
             <h3 style="color: #6b21a8; font-size: 1.25rem; margin-bottom: 1rem;">🏛️ Official State Government Resources</h3>
-            <p style="color: #581c87; margin: 0;">While we strive for accuracy, state laws can change, and local ordinances may impose additional restrictions beyond state law. Always verify current requirements with your <a href="map.html" style="color: #6b21a8; font-weight: 600;">state health department</a>, local municipality, or the tattoo parlor where you plan to get tattooed.</p>
+            <p style="color: #581c87; margin: 0;">While we strive for accuracy, state laws can change, and local ordinances may impose additional restrictions beyond state law. Always verify current requirements with your <a href="/map.html" style="color: #6b21a8; font-weight: 600;">state health department</a>, local municipality, or the tattoo parlor where you plan to get tattooed.</p>
           </div>
           
           <div style="background: #dcfce7; border-left: 4px solid #10b981; padding: 1.5rem; margin: 1.5rem 0; border-radius: 4px;">
@@ -453,14 +401,14 @@
         <details style="background: white; border: 1px solid #e5e7eb; padding: 1.25rem; margin-bottom: 1rem; border-radius: 8px; cursor: pointer;">
           <summary style="font-weight: 600; color: #2563eb; font-size: 1.125rem; cursor: pointer;">Can this tool be used for piercing age laws?</summary>
           <div style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid #e5e7eb; color: #4b5563; line-height: 1.7;">
-            <p>This specific tool is designed for tattoo age laws only. However, we have a comprehensive <a href="piercing/index.html" style="color: #2563eb; font-weight: 600;">Piercing Age Laws</a> section covering ear piercing, body piercing, and genital piercing laws for all 50 states. Piercing laws often differ from tattoo laws, with many states allowing ear piercings at younger ages with parental consent.</p>
+            <p>This specific tool is designed for tattoo age laws only. However, we have a comprehensive <a href="/blog/body-piercing-age-requirements.html" style="color: #2563eb; font-weight: 600;">Piercing Age Laws</a> section covering ear piercing, body piercing, and genital piercing laws for all 50 states. Piercing laws often differ from tattoo laws, with many states allowing ear piercings at younger ages with parental consent.</p>
           </div>
         </details>
         
         <details style="background: white; border: 1px solid #e5e7eb; padding: 1.25rem; margin-bottom: 1rem; border-radius: 8px; cursor: pointer;">
           <summary style="font-weight: 600; color: #2563eb; font-size: 1.125rem; cursor: pointer;">Does the legal tattoo age change often?</summary>
           <div style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid #e5e7eb; color: #4b5563; line-height: 1.7;">
-            <p>Tattoo age laws are relatively stable but can change. State legislatures occasionally amend tattoo statutes to make laws more or less restrictive. We monitor all 50 state legislatures for proposed and enacted legislation affecting tattoo age requirements and update our tool within 30 days of any law changes. Major changes are also announced on our <a href="blog/index.html" style="color: #2563eb; font-weight: 600;">blog</a>.</p>
+            <p>Tattoo age laws are relatively stable but can change. State legislatures occasionally amend tattoo statutes to make laws more or less restrictive. We monitor all 50 state legislatures for proposed and enacted legislation affecting tattoo age requirements and update our tool within 30 days of any law changes. Major changes are also announced on our <a href="/blog/" style="color: #2563eb; font-weight: 600;">blog</a>.</p>
           </div>
         </details>
         
@@ -487,7 +435,7 @@
         
         <div style="text-align: center; margin-top: 2rem; padding: 2rem; background: #f9fafb; border-radius: 8px;">
           <p style="color: #4b5563; margin-bottom: 1rem;">Still have questions about tattoo age laws?</p>
-          <a href="faq.html" style="display: inline-block; background: #2563eb; color: white; padding: 0.75rem 1.5rem; border-radius: 6px; font-weight: 600; text-decoration: none;">View All 50+ FAQs →</a>
+          <a href="/faq.html" style="display: inline-block; background: #2563eb; color: white; padding: 0.75rem 1.5rem; border-radius: 6px; font-weight: 600; text-decoration: none;">View All 50+ FAQs →</a>
         </div>
       </div>
       
@@ -495,16 +443,16 @@
       <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 3rem; border-radius: 12px; color: white; text-align: center;">
         <h2 style="color: white; font-size: 1.75rem; margin-bottom: 1.5rem;">Explore More Tattoo & Body Art Resources</h2>
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; max-width: 800px; margin: 0 auto;">
-          <a href="index.html" style="background: rgba(255,255,255,0.1); backdrop-filter: blur(10px); padding: 1.25rem; border-radius: 8px; color: white; text-decoration: none; font-weight: 600; border: 1px solid rgba(255,255,255,0.2); transition: all 0.2s;">
+          <a href="/" style="background: rgba(255,255,255,0.1); backdrop-filter: blur(10px); padding: 1.25rem; border-radius: 8px; color: white; text-decoration: none; font-weight: 600; border: 1px solid rgba(255,255,255,0.2); transition: all 0.2s;">
             🏠 Homepage
           </a>
-          <a href="states/alabama.html" style="background: rgba(255,255,255,0.1); backdrop-filter: blur(10px); padding: 1.25rem; border-radius: 8px; color: white; text-decoration: none; font-weight: 600; border: 1px solid rgba(255,255,255,0.2); transition: all 0.2s;">
+          <a href="/alabama.html" style="background: rgba(255,255,255,0.1); backdrop-filter: blur(10px); padding: 1.25rem; border-radius: 8px; color: white; text-decoration: none; font-weight: 600; border: 1px solid rgba(255,255,255,0.2); transition: all 0.2s;">
             📍 Alabama Laws
           </a>
-          <a href="comparison.html" style="background: rgba(255,255,255,0.1); backdrop-filter: blur(10px); padding: 1.25rem; border-radius: 8px; color: white; text-decoration: none; font-weight: 600; border: 1px solid rgba(255,255,255,0.2); transition: all 0.2s;">
+          <a href="/comparison.html" style="background: rgba(255,255,255,0.1); backdrop-filter: blur(10px); padding: 1.25rem; border-radius: 8px; color: white; text-decoration: none; font-weight: 600; border: 1px solid rgba(255,255,255,0.2); transition: all 0.2s;">
             ⚖️ Compare States
           </a>
-          <a href="tattoo-directory.html" style="background: rgba(255,255,255,0.1); backdrop-filter: blur(10px); padding: 1.25rem; border-radius: 8px; color: white; text-decoration: none; font-weight: 600; border: 1px solid rgba(255,255,255,0.2); transition: all 0.2s;">
+          <a href="/resources.html" style="background: rgba(255,255,255,0.1); backdrop-filter: blur(10px); padding: 1.25rem; border-radius: 8px; color: white; text-decoration: none; font-weight: 600; border: 1px solid rgba(255,255,255,0.2); transition: all 0.2s;">
             🏪 Find Parlors
           </a>
         </div>
@@ -670,60 +618,49 @@
       </div>
     </section>
 
-  <footer style="background: #1f2937; color: white; padding: 3rem 0; margin-top: 4rem;">
-        <div class="container" style="max-width: 1200px; margin: 0 auto; padding: 0 1rem;">
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; margin-bottom: 2rem;">
-                <div>
-                    <h3 style="color: white; margin-bottom: 1rem;">Do It By Law</h3>
-                    <p style="opacity: 0.8; line-height: 1.6;">Your trusted source for tattoo, piercing, and body modification laws across all 50 US states.</p>
-                </div>
-                <div>
-                    <h4 style="color: white; margin-bottom: 1rem;">Quick Links</h4>
-                    <ul style="list-style: none; padding: 0; margin: 0;">
-                        <li style="margin-bottom: 0.5rem;"><a href="index.html" style="color: white; opacity: 0.8; text-decoration: none;">Home</a></li>
-                        <li style="margin-bottom: 0.5rem;"><a href="tool.html" style="color: white; opacity: 0.8; text-decoration: none;">Age Checker</a></li>
-                        <li style="margin-bottom: 0.5rem;"><a href="map.html" style="color: white; opacity: 0.8; text-decoration: none;">Interactive Map</a></li>
-                        <li style="margin-bottom: 0.5rem;"><a href="comparison.html" style="color: white; opacity: 0.8; text-decoration: none;">Compare States</a></li>
-                    </ul>
-                </div>
-                <div>
-                    <h4 style="color: white; margin-bottom: 1rem;">Resources</h4>
-                    <ul style="list-style: none; padding: 0; margin: 0;">
-                        <li style="margin-bottom: 0.5rem;"><a href="piercing/index.html" style="color: white; opacity: 0.8; text-decoration: none;">Piercing Laws</a></li>
-                        <li style="margin-bottom: 0.5rem;"><a href="body-modification.html" style="color: white; opacity: 0.8; text-decoration: none;">Body Modifications</a></li>
-                        <li style="margin-bottom: 0.5rem;"><a href="tattoo-directory.html" style="color: white; opacity: 0.8; text-decoration: none;">Tattoo Directory</a></li>
-                        <li style="margin-bottom: 0.5rem;"><a href="resources.html" style="color: white; opacity: 0.8; text-decoration: none;">Legal Resources</a></li>
-                    </ul>
-                </div>
-                        <div>
-          <h4 style="color: white; margin-bottom: 1rem;">Legal Pages</h4>
-          <ul style="list-style: none; padding: 0; margin: 0;">
-            <li style="margin-bottom: 0.5rem;"><a href="privacy-policy.html" style="color: white; opacity: 0.8; text-decoration: none;">Privacy Policy</a></li>
-            <li style="margin-bottom: 0.5rem;"><a href="terms-of-service.html" style="color: white; opacity: 0.8; text-decoration: none;">Terms of Service</a></li>
-            <li style="margin-bottom: 0.5rem;"><a href="disclaimer.html" style="color: white; opacity: 0.8; text-decoration: none;">Legal Disclaimer</a></li>
-            <li style="margin-bottom: 0.5rem;"><a href="contact.html" style="color: white; opacity: 0.8; text-decoration: none;">Contact Us</a></li>
-          </ul>
-        </div>
-                <div>
-                    <h4 style="color: white; margin-bottom: 1rem;">About</h4>
-                    <ul style="list-style: none; padding: 0; margin: 0;">
-                        <li style="margin-bottom: 0.5rem;"><a href="about.html" style="color: white; opacity: 0.8; text-decoration: none;">About Us</a></li>
-                        <li style="margin-bottom: 0.5rem;"><a href="faq.html" style="color: white; opacity: 0.8; text-decoration: none;">FAQ</a></li>
-                        <li style="margin-bottom: 0.5rem;"><a href="blog/index.html" style="color: white; opacity: 0.8; text-decoration: none;">Blog</a></li>
-                    </ul>
-                </div>
-            </div>
-            <div style="border-top: 1px solid rgba(255,255,255,0.1); padding-top: 2rem; text-align: center;">
-                <p style="margin: 0; opacity: 0.8;">&copy; 2026 Do It By Law. All rights reserved.</p>
-                <p style="margin: 0.5rem 0 0 0; opacity: 0.6; font-size: 0.875rem;">This site provides general legal information only. Consult with legal professionals for specific advice.</p>
-            </div>
-        </div>
-    </footer>
+  <footer class="main-footer">
+    <div class="footer-content">
+      <div class="footer-section">
+        <h3>Do It By Law</h3>
+        <p>Plain-English guides to tattoo age laws in the United States. Information only, not legal advice.</p>
+      </div>
+      <div class="footer-section">
+        <h4>Tools</h4>
+        <ul>
+          <li><a href="/tool.html">Age Checker</a></li>
+          <li><a href="/comparison.html">Compare States</a></li>
+          <li><a href="/map.html">Interactive Map</a></li>
+          <li><a href="/consent-form.html">Consent Form Generator</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>Guides</h4>
+        <ul>
+          <li><a href="/can-you-get-a-tattoo-under-18.html">Tattoo Under 18</a></li>
+          <li><a href="/blog/parental-consent-guide.html">Parental Consent</a></li>
+          <li><a href="/faq.html">FAQ</a></li>
+          <li><a href="/resources.html">Official Resources</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>Site</h4>
+        <ul>
+          <li><a href="/about.html">About</a></li>
+          <li><a href="/contact.html">Contact</a></li>
+          <li><a href="/privacy-policy.html">Privacy Policy</a></li>
+          <li><a href="/terms-of-service.html">Terms of Service</a></li>
+          <li><a href="/disclaimer.html">Disclaimer</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Do It By Law. Providing legal information, not legal advice. Laws change; confirm with your state before acting.</p>
+    </div>
+  </footer>
 
   <!-- Scripts -->
-  <script src="js/state-data.js"></script>
-  <script src="js/navigation.js"></script>
-  <script src="js/age-checker.js"></script>
-  <script src="js/analytics.js"></script>
-</body>
+  <script src="/js/state-data.js"></script>
+  <script src="/js/navigation.js"></script>
+  <script src="/js/age-checker.js"></script>
+  </body>
 </html>
