@@ -172,6 +172,7 @@ function statePage(key) {
             <li>Proof of the parent-child or guardianship relationship (for example a birth certificate)</li>
             <li>A signed consent form${s.presence ? ', with the parent or guardian present during the tattoo' : ''}</li>
           </ul>
+          ${s.note ? `<p>${esc(s.note)}</p>` : ''}
           <p><a href="/consent-form.html">Generate a consent form</a> to take to your appointment.</p>
         </section>` : `
         <section id="consent">
@@ -274,7 +275,7 @@ ${schema.map(ld).join('\n')}
               ${s.statute ? `<tr><th scope="row">Statute</th><td>${esc(s.statute)}</td></tr>` : ''}
             </tbody>
           </table>
-          <p class="data-note">Tattoo laws change and sources disagree on details. Confirm with the ${esc(n)} health department or licensing board before relying on this page. See <a href="/resources.html">official resources</a>.</p>
+          <p class="data-note">Tattoo laws change. Confirm with the ${esc(n)} health department or licensing board before relying on this page. See <a href="/resources.html">official resources</a>.</p>
         </section>
 ${consentSection}
         <section id="faq">
@@ -314,7 +315,7 @@ function homePage() {
   const desc = 'How old do you have to be to get a tattoo? See tattoo age laws and parental consent rules for all 50 states, and check your own eligibility in seconds.';
   const faqs = [
     ['How old do you have to be to get a tattoo?', 'You must be 18 to get a tattoo without permission in every US state. Some states let a minor be tattooed with a parent’s consent; others do not allow it at all.'],
-    ['Can minors get tattoos with parental consent?', 'It depends on the state. In the strictest states a parent’s signature changes nothing. Where consent is allowed, the minor is usually 16 or 17 and a parent has to be present.'],
+    ['Can minors get tattoos with parental consent?', 'It depends on the state. In the strictest states a parent’s signature changes nothing. Most of those states state no minimum age; Florida and New Jersey say 16 and Idaho says 14. A parent is often required to be present.'],
     ['What happens if you get a tattoo under 18 where it is not allowed?', 'The artist can be fined, charged or lose their license. A minor who uses a fake ID can face fraud or forgery charges.'],
     ['Do tattoo shops have to follow the same age rules?', 'Shops must follow state law and can be stricter. Many only tattoo customers who are 18 or older.'],
     ['Where can I confirm the law in my state?', 'Ask your state health department or tattoo licensing board. Our resources page links to official sources.'],
@@ -417,7 +418,7 @@ ${rows}
   ${age16}
   <h3 id="lenient">Most lenient states: consent works below 16, or no minimum age</h3>
   ${lenient}
-  <p class="data-note">Compiled from secondary sources that disagree on some states. Confirm with your state before relying on it.</p>
+  <p class="data-note">Based on a statute-cited reference table reviewed December 2026. Laws change, so confirm with your state before relying on it.</p>
 </section>
 <!--STATIC-END-->`;
 }

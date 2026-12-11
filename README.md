@@ -11,7 +11,7 @@ Static site (no framework) at https://tattoo.doitbylaw.com. Plain HTML, `css/`, 
 1. Edit `js/state-data.js`. Set `statute` only after confirming the citation.
 2. Run `node scripts/build.js`. It regenerates the homepage, the 50 state pages, the static tables in `comparison.html` and `sitemap.xml`, and applies the shared header, footer and canonical URLs to every page. It has no dependencies.
 
-State data was compiled from secondary sources that disagree for several states; confirm each entry against current statute before treating it as authoritative.
+State data was checked in December 2026 against the Wikipedia table "Legal status of tattooing in the United States" (statute-cited). Statute text itself was not read, so confirm against current law before treating an entry as authoritative.
 
 ## Retired pages
 Merged or removed pages 301-redirect via `vercel.json`.
