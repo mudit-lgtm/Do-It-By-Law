@@ -103,7 +103,7 @@ function initializeMap() {
     const state = stateLaws[stateKey];
     if (!state) continue;
     
-    const color = getStrictnessColor(state.strictnessLevel);
+    const color = getStrictnessColor(state.strictness);
     
     // Create group for state
     const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
@@ -149,10 +149,7 @@ function initializeMap() {
     
     // Add click handler
     g.addEventListener('click', function() {
-      window.location.href = `${stateKey}.html`;
-      if (typeof trackEvent === 'function') {
-        trackEvent('map_state_click', { state: stateKey });
-      }
+      window.location.href = `/${stateKey}.html`;
     });
     
     svg.appendChild(g);
@@ -185,7 +182,7 @@ function addLegend(svg) {
   const legendItems = [
     { color: '#c8102e', label: '18+ (No consent)', offset: 0 },
     { color: '#f59e0b', label: '16-17 (With consent)', offset: 180 },
-    { color: '#10b981', label: '14-15 (With consent)', offset: 360 }
+    { color: '#10b981', label: 'Under 16 / no minimum (With consent)', offset: 360 }
   ];
   
   legendItems.forEach(item => {
@@ -214,26 +211,22 @@ function showStatePopup(stateKey, x, y) {
   const popup = document.getElementById('map-popup');
   if (!popup) return;
   
-  const consentText = state.parentalConsentAllowed 
-    ? `✓ Consent allowed at ${state.consentAge}`
-    : '✗ No parental consent';
-  
+  const consentText = state.consent
+    ? (state.consentAge === null ? 'Allowed with parental consent' : 'Allowed from age ' + state.consentAge)
+    : 'Not allowed';
+
   popup.innerHTML = `
     <div class="popup-header">
       <strong>${state.name}</strong>
     </div>
     <div class="popup-body">
       <div class="popup-row">
-        <span class="popup-label">Min Age:</span>
-        <span class="popup-value">${state.minAge}</span>
+        <span class="popup-label">Without consent:</span>
+        <span class="popup-value">18</span>
       </div>
       <div class="popup-row">
-        <span class="popup-label">Consent:</span>
+        <span class="popup-label">Minors:</span>
         <span class="popup-value">${consentText}</span>
-      </div>
-      <div class="popup-row">
-        <span class="popup-label">Penalty:</span>
-        <span class="popup-value">${state.penalty}</span>
       </div>
     </div>
     <div class="popup-footer">
@@ -259,15 +252,20 @@ function hideStatePopup() {
   }
 }
 
+// Lowest age at which a minor can reportedly be tattooed (0 = no minimum stated)
+function lowestMinorAge(state) {
+  return state.consent ? (state.consentAge === null ? 0 : state.consentAge) : 18;
+}
+
 // Filter states by criteria
 function filterStates(criteria) {
   const { age, consent, strictness } = criteria;
   
   return Object.entries(stateLaws).filter(([key, state]) => {
-    if (age && state.minAge !== parseInt(age)) return false;
-    if (consent === 'yes' && !state.parentalConsentAllowed) return false;
-    if (consent === 'no' && state.parentalConsentAllowed) return false;
-    if (strictness && state.strictnessLevel !== strictness) return false;
+    if (age && lowestMinorAge(state) !== parseInt(age)) return false;
+    if (consent === 'yes' && !state.consent) return false;
+    if (consent === 'no' && state.consent) return false;
+    if (strictness && state.strictness !== strictness) return false;
     return true;
   }).map(([key, state]) => ({ key, ...state }));
 }
