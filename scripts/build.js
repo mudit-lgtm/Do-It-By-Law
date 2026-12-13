@@ -306,7 +306,8 @@ ${consentSection}
             <li><a href="/blog/parental-consent-guide.html">Parental consent for minor tattoos: what parents need to know</a></li>
             <li><a href="/blog/tattoo-age-myths.html">Tattoo age law myths, debunked</a></li>
             <li><a href="/blog/choosing-safe-parlor.html">How to choose a safe tattoo parlor</a></li>
-            <li><a href="/faq.html">Tattoo age law FAQ</a></li>
+            <li><a href="/blog/tattoo-removal-minors.html">Tattoo removal for minors</a></li>
+            <li><a href="/faq.html">Tattoo age law FAQ</a> · <a href="/blog/">All guides</a></li>
           </ul>
         </section>
 
@@ -410,7 +411,7 @@ ${schema.map(ld).join('\n')}
         <li><a href="/blog/tattoo-age-myths.html">Tattoo age law myths</a>: what is true and what is not</li>
         <li><a href="/blog/choosing-safe-parlor.html">Choosing a safe tattoo parlor</a>: licensing and hygiene checks</li>
         <li><a href="/blog/tattoo-removal-minors.html">Tattoo removal for minors</a>: options and costs</li>
-        <li><a href="/faq.html">Tattoo age law FAQ</a> and <a href="/resources.html">official resources</a></li>
+        <li><a href="/faq.html">Tattoo age law FAQ</a>, <a href="/resources.html">official resources</a> and <a href="/blog/">all guides</a></li>
       </ul>
     </section>
 
