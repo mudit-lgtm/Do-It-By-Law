@@ -1344,3 +1344,7 @@ p {
 .static-compare h3 { margin-top: 2rem; }
 .quick-form select, .quick-form input[type="number"], .age-form input[type="number"] { width: 100%; padding: .75rem; font-size: 1rem; border: 2px solid #d1d5db; border-radius: 8px; }
 .quick-form .form-group { margin-bottom: 1rem; }
+.main-content .content-main { max-width: 900px; margin: 0 auto; padding: 2rem 1.25rem 1rem; line-height: 1.7; }
+.main-content .content-main h2 { margin: 2rem 0 .75rem; }
+.main-content .content-main ul, .main-content .content-main ol { margin: 0 0 1rem 1.5rem; }
+.main-content .content-main li { margin-bottom: .4rem; }
