@@ -16,6 +16,7 @@ const SITE = 'Do It By Law';
 const REVIEWED = 'December 2026';
 const { stateLaws } = require('../js/state-data.js');
 const KEYS = Object.keys(stateLaws);
+const NOINDEX = ['contact.html', 'privacy-policy.html', 'terms-of-service.html', 'disclaimer.html'];
 
 // ---------------------------------------------------------------- helpers
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -51,7 +52,6 @@ const NAV = `<a class="skip-link" href="#main">Skip to content</a>
         <li><a href="/">Home</a></li>
         <li><a href="/tool.html">Age Checker</a></li>
         <li><a href="/comparison.html">Compare States</a></li>
-        <li><a href="/map.html">Map</a></li>
         <li><a href="/consent-form.html">Consent Form</a></li>
         <li class="nav-dropdown">
           <a href="#" class="dropdown-toggle">Guides <span class="dropdown-arrow">▼</span></a>
@@ -61,9 +61,6 @@ const NAV = `<a class="skip-link" href="#main">Skip to content</a>
             <li><a href="/blog/tattoo-age-myths.html">Age Law Myths</a></li>
             <li><a href="/blog/choosing-safe-parlor.html">Choosing a Safe Parlor</a></li>
             <li><a href="/blog/tattoo-removal-minors.html">Tattoo Removal for Minors</a></li>
-            <li class="dropdown-divider"></li>
-            <li><a href="/blog/body-piercing-age-requirements.html">Piercing Age Rules</a></li>
-            <li><a href="/body-modification.html">Body Modification</a></li>
           </ul>
         </li>
         <li><a href="/faq.html">FAQ</a></li>
@@ -83,7 +80,6 @@ const FOOTER = `<footer class="main-footer">
         <ul>
           <li><a href="/tool.html">Age Checker</a></li>
           <li><a href="/comparison.html">Compare States</a></li>
-          <li><a href="/map.html">Interactive Map</a></li>
           <li><a href="/consent-form.html">Consent Form Generator</a></li>
         </ul>
       </div>
@@ -92,6 +88,8 @@ const FOOTER = `<footer class="main-footer">
         <ul>
           <li><a href="/can-you-get-a-tattoo-under-18.html">Tattoo Under 18</a></li>
           <li><a href="/blog/parental-consent-guide.html">Parental Consent</a></li>
+          <li><a href="/blog/tattoo-age-myths.html">Age Law Myths</a></li>
+          <li><a href="/blog/tattoo-removal-minors.html">Tattoo Removal</a></li>
           <li><a href="/faq.html">FAQ</a></li>
           <li><a href="/resources.html">Official Resources</a></li>
         </ul>
@@ -138,6 +136,7 @@ function minorsText(s) {
 
 function statePage(key) {
   const s = stateLaws[key], n = s.name, file = key + '.html';
+  const nb0 = (NEIGHBORS[key] || '').split(' ').filter(k => stateLaws[k]);
   const consentTxt = s.consent
     ? (s.consentAge === null ? 'with written parental consent' : `from age ${s.consentAge} with parental consent`)
     : null;
@@ -154,15 +153,21 @@ function statePage(key) {
     [`Can a 16-year-old get a tattoo in ${n}?`, s.consent && (s.consentAge === null || s.consentAge <= 16) ? `Reportedly yes, with parental consent${s.presence ? ' and a parent present' : ''}. Many shops still refuse clients under 18, so call ahead.` : `No. A 16-year-old cannot be tattooed in ${n} ${s.consent ? `until age ${s.consentAge}, even with consent` : 'even with a parent’s permission'}.`],
     [`Can a 17-year-old get a tattoo in ${n} with parental consent?`, s.consent && (s.consentAge === null || s.consentAge <= 17) ? `Reportedly yes. A parent or guardian must consent${s.presence ? ' and be present during the session' : ''}, and the shop will usually want photo ID for both of you.` : `No. ${n} requires you to be 18, and parental consent does not change that.`],
     [`What can I do if I am under 18 in ${n}?`, `Wait until your 18th birthday, or ask the state health department which exceptions apply. Do not use a fake ID: it can bring criminal charges for you and the artist, and the tattoo can only be removed with laser treatment.`],
-    [`Does ${n} law apply if I get tattooed in another state?`, `No. The law of the state where the tattoo is done applies, so ${n} residents who travel follow the rules of the state they visit.`],
   ];
 
-  const nb = (NEIGHBORS[key] || '').split(' ').filter(k => stateLaws[k]);
+  const nb = nb0;
   const nbRows = [key, ...nb].map(k => {
     const x = stateLaws[k];
     return `<tr${k === key ? ' class="current-state"' : ''}><td>${k === key ? esc(x.name) : `<a href="/${k}.html">${esc(x.name)}</a>`}</td><td>18</td><td>${esc(minorsText(x))}</td></tr>`;
   }).join('\n            ');
 
+  const strictN = KEYS.filter(k => !stateLaws[k].consent).length;
+  const consentN = KEYS.length - strictN;
+  const nbNo = nb0.filter(k => !stateLaws[k].consent).length;
+  const rank = s.consent
+    ? `${n} is one of ${consentN} states that allow minors to be tattooed with parental consent${s.consentAge ? `, and one of ${KEYS.filter(k => stateLaws[k].consentAge === s.consentAge).length} that set a minimum age of ${s.consentAge}` : ', and like most of them it states no minimum age'}.`
+    : `${n} is one of ${strictN} states where a minor cannot be tattooed even with parental consent.`;
+  const nbLine = nb0.length ? ` Of its ${nb0.length} neighboring states, ${nbNo} do not allow minors to be tattooed and ${nb0.length - nbNo} do.` : '';
   const consentSection = s.consent ? `
         <section id="consent">
           <h2>Parental consent in ${esc(n)}</h2>
@@ -291,7 +296,23 @@ ${consentSection}
             ${nbRows}
             </tbody>
           </table>
-          <p><a href="/comparison.html">Compare all 50 states</a> · <a href="/can-you-get-a-tattoo-under-18.html">Getting a tattoo under 18</a> · <a href="/map.html">Interactive map</a></p>
+          <p>${esc(rank)}${esc(nbLine)}</p>
+          <p><a href="/comparison.html">Compare all 50 states</a> · <a href="/can-you-get-a-tattoo-under-18.html">Getting a tattoo under 18</a> · <a href="/tool.html">Full age checker</a></p>
+        </section>
+
+        <section id="guides">
+          <h2>Related guides</h2>
+          <ul>
+            <li><a href="/blog/parental-consent-guide.html">Parental consent for minor tattoos: what parents need to know</a></li>
+            <li><a href="/blog/tattoo-age-myths.html">Tattoo age law myths, debunked</a></li>
+            <li><a href="/blog/choosing-safe-parlor.html">How to choose a safe tattoo parlor</a></li>
+            <li><a href="/faq.html">Tattoo age law FAQ</a></li>
+          </ul>
+        </section>
+
+        <section id="all-states">
+          <h2>Tattoo age laws in other states</h2>
+          <ul class="state-pill-list">${KEYS.filter(k => k !== key).map(k => `<li><a href="/${k}.html">${esc(stateLaws[k].name)}</a></li>`).join('')}</ul>
         </section>
       </div>
     </div>
@@ -321,7 +342,7 @@ function homePage() {
     ['Where can I confirm the law in my state?', 'Ask your state health department or tattoo licensing board. Our resources page links to official sources.'],
   ];
   const opts = KEYS.map(k => `<option value="${k}">${esc(stateLaws[k].name)}</option>`).join('');
-  const grid = KEYS.map(k => `<li><a href="/${k}.html">${esc(stateLaws[k].name)}</a></li>`).join('');
+  const grid = KEYS.map(k => `<li><a href="/${k}.html">${esc(stateLaws[k].name)} tattoo age</a></li>`).join('');
   const schema = [
     { '@context': 'https://schema.org', '@type': 'Organization', '@id': HOST + '/#organization', name: SITE, url: HOST + '/', logo: { '@type': 'ImageObject', url: HOST + '/images/logo.svg' }, contactPoint: { '@type': 'ContactPoint', contactType: 'customer support', email: 'contact@doitbylaw.com', availableLanguage: 'English' } },
     { '@context': 'https://schema.org', '@type': 'WebSite', '@id': HOST + '/#website', url: HOST + '/', name: SITE, publisher: { '@id': HOST + '/#organization' }, inLanguage: 'en-US' },
@@ -377,7 +398,20 @@ ${schema.map(ld).join('\n')}
     <section id="states">
       <h2>Choose your state</h2>
       <ul class="state-pill-list">${grid}</ul>
-      <p><a href="/comparison.html">Compare states side by side</a> or <a href="/map.html">browse the map</a>.</p>
+      <p><a href="/comparison.html">Compare all 50 states side by side</a>, or use the <a href="/tool.html">full age checker</a>.</p>
+    </section>
+
+    <section id="guides">
+      <h2>Guides for teens and parents</h2>
+      <ul>
+        <li><a href="/can-you-get-a-tattoo-under-18.html">Can you get a tattoo under 18?</a>: rules for 15, 16 and 17-year-olds</li>
+        <li><a href="/blog/parental-consent-guide.html">Parental consent guide</a>: what parents sign and what shops ask for</li>
+        <li><a href="/consent-form.html">Consent form generator</a>: a printable form for your appointment</li>
+        <li><a href="/blog/tattoo-age-myths.html">Tattoo age law myths</a>: what is true and what is not</li>
+        <li><a href="/blog/choosing-safe-parlor.html">Choosing a safe tattoo parlor</a>: licensing and hygiene checks</li>
+        <li><a href="/blog/tattoo-removal-minors.html">Tattoo removal for minors</a>: options and costs</li>
+        <li><a href="/faq.html">Tattoo age law FAQ</a> and <a href="/resources.html">official resources</a></li>
+      </ul>
     </section>
 
     <section id="faq">
@@ -432,11 +466,11 @@ const LINK_MAP = {
   'strictest-tattoo-age-laws.html': 'comparison.html#strictest', 'most-lenient-tattoo-age-laws.html': 'comparison.html#lenient',
   'states-allowing-16-year-olds.html': 'comparison.html#age-16', 'states-allowing-17-year-olds.html': 'comparison.html#all-states',
   'tools.html': 'tool.html', 'tool-enhancement.html': 'tool.html', 'search.html': 'comparison.html', 'tattoo-directory.html': 'resources.html',
-  'newsletter.html': 'blog/', 'consent-form-generator.html': 'consent-form.html', 'privacy.html': 'privacy-policy.html', 'terms.html': 'terms-of-service.html',
+  'newsletter.html': 'blog/', 'map.html': 'comparison.html', 'consent-form-generator.html': 'consent-form.html', 'privacy.html': 'privacy-policy.html', 'terms.html': 'terms-of-service.html',
   'blog/tattoo-age-requirements-complete-guide-2026.html': 'comparison.html', 'blog/state-comparison-2025.html': 'comparison.html', 'blog/state-comparison-2026.html': 'comparison.html',
   'blog/parental-consent-tattoo-laws-explained.html': 'blog/parental-consent-guide.html', 'blog/tattoo-removal-laws-for-minors.html': 'blog/tattoo-removal-minors.html',
   'blog/medical-tattoos-for-minors-what-parents-need-to-know.html': 'blog/parental-consent-guide.html', 'blog/tattoo-artist-licensing-requirements-by-state.html': 'blog/choosing-safe-parlor.html',
-  'blog/ear-piercing-age-laws.html': 'blog/body-piercing-age-requirements.html', 'blog/body-modification-laws-guide.html': 'body-modification.html',
+  'blog/ear-piercing-age-laws.html': 'blog/', 'blog/body-modification-laws-guide.html': 'blog/', 'blog/body-piercing-age-requirements.html': 'blog/', 'body-modification.html': 'blog/',
   'js/main.js': null, 'js/search.js': null, 'js/analytics.js': null,
 };
 for (const p of ['privacy-policy', 'terms-of-service', 'disclaimer', 'contact', 'faq']) for (const d of ['blog', 'guides']) LINK_MAP[`${d}/${p}.html`] = `${p}.html`;
@@ -457,7 +491,7 @@ function fixLink(href, file) {
   p = p.replace(/^\.\//, '');
   if (p === '' || p === '.' || p === 'index.html') return '/' + (hash ? '#' + hash : '');
   let m = p.match(/^(?:states\/|piercing\/)?([a-z-]+)\.html$/);
-  if (/^piercing\//.test(p)) p = 'blog/body-piercing-age-requirements.html';
+  if (/^piercing\//.test(p)) p = 'index.html';
   else if (/^states\//.test(p)) p = p.slice(7);
   if (p === 'blog/index.html') p = 'blog/';
   if (m && HYPH[m[1]]) p = HYPH[m[1]] + '.html';
@@ -548,6 +582,16 @@ function normalize(file) {
   // icon-font tags with no icon font loaded render as empty boxes
   h = h.replace(/<i class="fa[sbr]? [^"]*"><\/i>\s*/g, '');
 
+  // related guides on blog posts (idempotent)
+  if (/^blog\/(?!index)/.test(file)) {
+    h = h.replace(/\s*<!--RELATED-START-->[\s\S]*?<!--RELATED-END-->/, '');
+    const posts = [['/blog/parental-consent-guide.html', 'Parental consent guide'], ['/blog/tattoo-age-myths.html', 'Tattoo age law myths'], ['/blog/choosing-safe-parlor.html', 'Choosing a safe tattoo parlor'], ['/blog/tattoo-removal-minors.html', 'Tattoo removal for minors']].filter(x => x[0] !== '/' + file);
+    const rel = `\n<!--RELATED-START-->\n<aside class="related-guides container" style="max-width: 900px; margin: 2rem auto; padding: 0 1rem;">\n  <h2>Keep reading</h2>\n  <ul>\n    <li><a href="/can-you-get-a-tattoo-under-18.html">Can you get a tattoo under 18?</a></li>\n    ${posts.map(x => `<li><a href="${x[0]}">${x[1]}</a></li>`).join('\n    ')}\n    <li><a href="/tool.html">Check your state and age</a></li>\n    <li><a href="/comparison.html">Compare tattoo age laws in all 50 states</a></li>\n    <li><a href="/consent-form.html">Generate a parental consent form</a></li>\n    <li><a href="/blog/">All guides</a></li>\n  </ul>\n  <p>Popular states: ${['california', 'texas', 'florida', 'newyork', 'georgia', 'illinois'].map(k => `<a href="/${k}.html">${stateLaws[k].name}</a>`).join(', ')}.</p>\n</aside>\n<!--RELATED-END-->\n`;
+    h = h.replace(/<\/main>/, '</main>' + rel);
+  }
+  // thin utility/legal pages: keep crawlable links but out of the index
+  if (NOINDEX.includes(file) && !/name="robots"/.test(h)) h = h.replace('</title>', '</title>\n  <meta name="robots" content="noindex, follow">');
+
   // landmark for skip link
   if (!/id="main"/.test(h)) h = h.replace(/(<\/nav>\s*)(?![\s\S]*<\/nav>)/, '$1<span id="main"></span>');
   write(file, h);
@@ -556,7 +600,7 @@ function normalize(file) {
 // ---------------------------------------------------------------- sitemap
 function sitemap() {
   const pri = f => f === 'index.html' ? '1.0' : /^[a-z]+\.html$/.test(f) && KEYS.includes(f.replace('.html', '')) ? '0.8' : /^(tool|comparison|map|can-you)/.test(f) ? '0.9' : '0.6';
-  const urls = htmlFiles().sort((a, b) => (a === 'index.html' ? -1 : b === 'index.html' ? 1 : a.localeCompare(b))).map(f => {
+  const urls = htmlFiles().filter(f => !NOINDEX.includes(f)).sort((a, b) => (a === 'index.html' ? -1 : b === 'index.html' ? 1 : a.localeCompare(b))).map(f => {
     const loc = f === 'index.html' ? HOST + '/' : f === 'blog/index.html' ? HOST + '/blog/' : HOST + '/' + f;
     return `  <url>\n    <loc>${loc}</loc>\n    <lastmod>2026-12-11</lastmod>\n    <priority>${pri(f)}</priority>\n  </url>`;
   });

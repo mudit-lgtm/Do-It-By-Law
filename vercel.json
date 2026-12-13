@@ -124,22 +124,22 @@
     },
     {
       "source": "/blog/ear-piercing-age-laws.html",
-      "destination": "/blog/body-piercing-age-requirements.html",
+      "destination": "/",
       "permanent": true
     },
     {
       "source": "/blog/body-modification-laws-guide.html",
-      "destination": "/body-modification.html",
+      "destination": "/",
       "permanent": true
     },
     {
       "source": "/piercing",
-      "destination": "/blog/body-piercing-age-requirements.html",
+      "destination": "/",
       "permanent": true
     },
     {
       "source": "/piercing/:path*",
-      "destination": "/blog/body-piercing-age-requirements.html",
+      "destination": "/",
       "permanent": true
     },
     {
@@ -160,6 +160,21 @@
     {
       "source": "/blog/index.html",
       "destination": "/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/body-modification.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/body-piercing-age-requirements.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/map.html",
+      "destination": "/comparison.html",
       "permanent": true
     }
   ],
